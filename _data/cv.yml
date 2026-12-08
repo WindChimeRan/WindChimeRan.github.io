@@ -1,10 +1,15 @@
 cv:
   name: Ranran Haoran Zhang
-  label: PhD Candidate
+  label: PhD Candidate, Penn State University
   email: hzz5361@psu.edu
   location: University Park, PA
   image: ""
-  summary: PhD Candidate in Computer Science and Engineering at Penn State University, advised by Dr. Rui Zhang. Research interests in NLP, data-centric AI, and LLMs.
+  summary: >-
+    I work on LLM inference and speculative decoding. I'm a core maintainer of
+    [vLLM-metal](https://github.com/vllm-project/vllm-metal), where I build serving systems for Apple Silicon,
+    and a committer to [Speculators](https://github.com/vllm-project/speculators), where I work on
+    speculative-decoding training. Earlier, at eBay, I built production keyphrase generation and video
+    classification systems. The full CV is in the PDF linked above.
 
   social_networks:
     - network: GitHub
@@ -16,8 +21,8 @@ cv:
         location: University Park, PA
         area: Computer Science and Engineering
         studyType: Ph.D.
-        start_date: 2022
-        end_date: Present
+        start_date: 2022-01
+        end_date: Present (expected Dec 2026)
         highlights:
           - "Advisor: Dr. Rui Zhang"
 
@@ -25,8 +30,8 @@ cv:
         location: Champaign, IL
         area: Information Management
         studyType: M.S.
-        start_date: 2019
-        end_date: 2021
+        start_date: 2019-08
+        end_date: 2021-05
         highlights:
           - "Advisor: Dr. Heng Ji"
 
@@ -34,41 +39,82 @@ cv:
         location: Changsha, China
         area: Computer Science and Technology
         studyType: B.S.
-        start_date: 2014
-        end_date: 2018
+        start_date: 2014-09
+        end_date: 2018-06
         highlights:
           - "Advisor: Dr. Daojian Zeng"
 
     Experience:
-      - company: eBay
-        position: Co-OP Researcher
-        location: Remote
-        start_date: 2023-09
-        end_date: 2025-04
-        summary: Advertising Keyphrase Generation
+      - company: Red Hat
+        position: Machine Learning System Research Intern
+        start_date: 2026-06
+        end_date: 2026-09
         highlights:
-          - Low-latency Seq2Seq model to generate infinite number of keyphrases from a finite annotated dataset.
-          - Paper & Product-driven development.
+          - Improved speculative-decoding training stability and efficiency in Speculators through numerical debugging and fused GPU loss kernels.
+          - Contributed serving improvements to vLLM and vLLM-metal.
 
-      - company: Amazon
-        position: Team Lead
-        location: Remote
+      - company: eBay
+        position: Researcher (eRUPT research partnership)
+        start_date: 2023-07
+        end_date: 2026-01
+        highlights:
+          - "Keyphrase generation for advertising: positive-unlabeled sequence learning for missing labels (NAACL 2025 Findings); deployed at eBay scale with 2.6 billion full-batch inferences and 20 million daily updates; US patent pending."
+          - "Batch speculative decoding: correctness invariants for contiguous, padded KV caches (EMNLP 2026 Findings)."
+          - "Video classification: 6.2× faster vLLM-based Qwen2.5-VL pipeline at the same accuracy."
+
+      - company: Amazon Alexa Prize
+        position: Team Lead, TaskBot Challenge 2
         start_date: 2023-01
         end_date: 2023-08
-        summary: Task-Oriented Multimedia Chatbot (Alexa Prize TaskBot Challenge 2)
         highlights:
-          - Team lead of 12 members for 8 months, working on NLP, Multimedia and MLOps.
+          - Led a 12-member team building a multimodal task-oriented chatbot deployed to Alexa Echo devices ($250K research grant).
 
       - company: Benten Tech
         position: R&D Intern
-        location: Remote
         start_date: 2021-08
         end_date: 2021-11
-        summary: Chatbot for Alzheimer's Caregiver
         highlights:
-          - Information Retrieval based FAQ module.
-          - Neural based chitchat module with long-term memory.
-          - Deployed on Alexa Skill.
+          - Built and deployed an Alexa chatbot for Alzheimer's caregivers.
+
+    Open Source Projects:
+      - name: vLLM-metal (Core Maintainer, 90 merged PRs)
+        url: https://github.com/vllm-project/vllm-metal
+        highlights:
+          - Built paged attention and unified prefill/decode on MLX, integrating vLLM V1's scheduler for continuous batching, chunked prefill, and prefix caching.
+          - Added M5 NAX prefill (41% lower mean TTFT, 33% higher throughput on Qwen3-0.6B), prebuilt kernels, and Homebrew installation.
+
+      - name: Speculators (Committer, 33 merged PRs)
+        url: https://github.com/vllm-project/speculators
+        highlights:
+          - Fused seven training losses with Triton kernels, cutting KL loss peak memory from 23.2 to 2.3 GB.
+          - Added on-policy multi-turn data regeneration and fixed FP32 loss precision, raising EAGLE3 acceptance length by 7.5%.
+
+      - name: vLLM and MLX
+        url: https://github.com/vllm-project/vllm
+        highlights:
+          - Fixes for multimodal video sampling, NVFP4 MTP checkpoint loading (vLLM), and evaluation-state and DLPack bugs (MLX).
+
+    Publications:
+      - title: "SiliconBench: Speed, Memory, and Fidelity for LLM Serving on Unified-Memory Desktops"
+        publisher: NeurIPS 2026 Evaluations & Datasets Track
+        date: 2026
+        url: https://arxiv.org/abs/2609.19169
+
+      - title: "Correctness Forensics for Batch Speculative Decoding: Diagnosing the Ragged Tensor Problem"
+        publisher: EMNLP 2026 Findings
+        date: 2026
+
+      - title: "From Lazy to Prolific: Tackling Missing Labels in Open Vocabulary Extreme Classification by Positive-Unlabeled Sequence Learning"
+        publisher: NAACL 2025 Findings
+        date: 2025
+
+      - title: "Minimize Exposure Bias of Seq2Seq Models in Joint Entity and Relation Extraction"
+        publisher: EMNLP 2020 Findings
+        date: 2020
+
+      - title: "CopyMTL: Copy Mechanism for Joint Extraction of Entities and Relations with Multi-Task Learning"
+        publisher: AAAI 2020
+        date: 2020
 
     Awards:
       - title: EMNLP Outstanding Reviewer
@@ -79,20 +125,6 @@ cv:
         date: 2021
         awarder: NAACL
 
-    Skills:
-      - name: Research Areas
-        icon: fa-solid fa-hashtag
-        keywords: "Natural Language Processing, Data-Centric AI, Information Extraction, Large Language Models, CS Education"
-
-    Volunteer:
-      - company: Academic Service
-        position: Reviewer
-        start_date: 2021
-        end_date: 2025
-        highlights:
-          - "ACL-ARR (2023-2025)"
-          - "ICLR (2024)"
-          - "NeurIPS (2023)"
-          - "EMNLP (2022, 2023)"
-          - "COLING (2022)"
-          - "JMLC (2021)"
+    Service:
+      - label: Reviewer
+        details: "ACL-ARR (2023–2026), NeurIPS (2023, 2025, 2026), EMNLP (2022–2025), ICML (2026), COLM (2026), ICLR (2024), COLING (2022), JMLC (2021)"
